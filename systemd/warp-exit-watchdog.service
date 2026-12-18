@@ -1,0 +1,14 @@
+[Unit]
+Description=Check Cloudflare WARP egress and restart wg-quick if it is unhealthy
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/warp-exit-watchdog
+ExecStart=/usr/local/bin/warp-exit-watchdog.sh --once
+# A full cycle can include a recheck delay plus several probe timeouts.
+TimeoutStartSec=15min
+# Root is required to query WireGuard, restore routing policy, and restart
+# one wg-quick instance. The script rejects every other unit name.
+# Started by warp-exit-watchdog.timer (this unit has no [Install] section).

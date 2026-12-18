@@ -1,0 +1,12 @@
+[Unit]
+Description=Run the Cloudflare WARP egress watchdog every 30 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+AccuracySec=1min
+Persistent=true
+Unit=warp-exit-watchdog.service
+
+[Install]
+WantedBy=timers.target
